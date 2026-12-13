@@ -1,0 +1,56 @@
+# Build outputs
+build/
+build-*/
+out/
+cmake-build-*/
+
+# Test and run artifacts written into the source directory
+xs_ui_test_bare/
+xs_ui_test_root/
+xs_vpk_t*_dir.vpk
+xs_vpk_t*_000.vpk
+xs_vpk_t*_001.vpk
+xs_vk_pipeline.cache
+menu-build*.png
+menu-build*.ppm
+lostcoast-menu-build*.ppm
+*.ppm
+core
+core.*
+
+# waf caches and logs
+.cache/
+.waf3-*/
+.wafpickle-*
+.waf-build-*.log
+.waf-test-*.log
+.lock-waf_linux_build
+
+# Rust build output
+rust/*/target/
+
+# Game content must never be committed
+Half-Life 2/
+Half-Life/
+hl2/
+game/
+games/
+*.bsp
+*.vpk
+*.vtf
+*.vmt
+*.mdl
+*.vvd
+*.vtx
+*.phy
+*.wav
+*.mp3
+*.ogg
+*.zip
+*.7z
+
+# Editor and OS noise
+*.swp
+.DS_Store
+.vscode/
+.idea/

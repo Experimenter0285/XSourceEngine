@@ -1,0 +1,14 @@
+XSource
+Copyright (C) 2026 XSource contributors
+
+XSource is dual-licensed under your choice of either of the following licenses:
+
+  * MIT License (see LICENSE-MIT)
+  * Apache License, Version 2.0 (see LICENSE-APACHE)
+
+You may use this software under the terms of either license, at your option.
+
+SPDX-License-Identifier: MIT OR Apache-2.0
+
+Third-party components included in or used by the build keep their own
+licenses; see THIRD_PARTY.md and the license files in third_party/.
