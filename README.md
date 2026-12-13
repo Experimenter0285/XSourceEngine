@@ -17,7 +17,8 @@
 > **XSource is a very raw, unfinished prototype.** It is not a drop-in Source
 > replacement, it is not feature-complete, and it is not production-ready.
 > Expect crashes, missing systems, rendering bugs, and breaking changes.
-> You are welcome to test it, fork it, study it, and experiment with it.
+> You can test it, fork it, modify it, and use it for anything permitted by
+> the license. It is published as-is, with no warranty or support guarantee.
 
 XSource loads the map and asset formats used by **Half-Life 2** and renders them
 with its own OpenGL/Vulkan renderer, entity system, physics integration, UI, and
