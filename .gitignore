@@ -15,8 +15,8 @@ menu-build*.png
 menu-build*.ppm
 lostcoast-menu-build*.ppm
 *.ppm
-core
-core.*
+/core
+/core.*
 
 # waf caches and logs
 .cache/
@@ -29,12 +29,12 @@ core.*
 # Rust build output
 rust/*/target/
 
-# Game content must never be committed
-Half-Life 2/
-Half-Life/
-hl2/
-game/
-games/
+# Game content must never be committed (root directories only: src/game is source)
+/Half-Life 2/
+/Half-Life/
+/hl2/
+/game/
+/games/
 *.bsp
 *.vpk
 *.vtf
