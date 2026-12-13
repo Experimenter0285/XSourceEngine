@@ -90,12 +90,69 @@ clean-room work — not as a finished game engine.
 - OpenAL Soft and libmpg123 for the full audio path
 - Rust is optional, used only for `rust/xs_memory`
 
-On Debian/Ubuntu-like systems the package names are typically:
+### Distribution packages
+
+**Debian / Ubuntu**
 
 ```sh
 sudo apt install build-essential cmake libsdl2-dev libfreetype-dev \
   libopenal-dev libmpg123-dev libvulkan-dev glslc
 ```
+
+**Arch Linux**
+
+```sh
+sudo pacman -S --needed base-devel cmake sdl2-compat freetype2 \
+  openal mpg123 vulkan-headers vulkan-icd-loader shaderc
+```
+
+`sdl2-compat` provides the SDL2 API used by XSource. On older Arch
+installations the package may still be called `sdl2`.
+
+**Fedora**
+
+```sh
+sudo dnf install gcc-c++ cmake SDL2-devel freetype-devel \
+  openal-soft-devel mpg123-devel vulkan-headers vulkan-loader-devel glslc
+```
+
+On Fedora 42 and newer, `SDL2-devel` may be replaced by
+`sdl2-compat-devel`; either package provides the SDL2 development files.
+`glslc` belongs to the `shaderc` package on both Arch and Fedora.
+
+The Vulkan packages and `glslc` are only needed for the Vulkan renderer. The
+OpenGL-only build works without them. Add `rust` (Arch) or `rust cargo`
+(Fedora) only if you want the optional memory-accounting component.
+
+**Windows**
+
+The recommended Windows toolchain is **MSYS2 UCRT64**. Install the compiler,
+CMake, Ninja, pkg-config, and the native dependencies from an MSYS2 UCRT64
+shell:
+
+```sh
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc \
+  mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja \
+  mingw-w64-ucrt-x86_64-pkgconf \
+  mingw-w64-ucrt-x86_64-sdl2-compat mingw-w64-ucrt-x86_64-freetype \
+  mingw-w64-ucrt-x86_64-openal mingw-w64-ucrt-x86_64-mpg123 \
+  mingw-w64-ucrt-x86_64-vulkan-headers mingw-w64-ucrt-x86_64-vulkan-loader \
+  mingw-w64-ucrt-x86_64-shaderc
+```
+
+With Visual Studio 2022, install the **Desktop development with C++**
+workload and get the dependencies through vcpkg:
+
+```powershell
+vcpkg install sdl2 freetype openal-soft mpg123 vulkan-headers vulkan-loader shaderc
+cmake -S . -B build -G Ninja ^
+  -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake
+cmake --build build
+```
+
+The Vulkan runtime comes with the graphics driver; the Vulkan SDK is only
+needed for shader compilation (`glslc`) if you do not use vcpkg or MSYS2
+packages. OpenGL support ships with Windows.
 
 ### CMake
 
