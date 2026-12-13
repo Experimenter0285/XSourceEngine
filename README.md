@@ -26,6 +26,22 @@ game loop. It does **not** include Valve game content, game binaries, maps,
 models, sounds, or VPKs. You must point it at your own legally owned game
 installation.
 
+## Supported game version
+
+XSource targets the **Steam release of Half-Life 2 (App ID 220)**. The current
+development target is the post-20th-Anniversary Steam content; the test
+installation reports `PatchVersion=5377866` in `steam.inf`.
+
+| Content | Status |
+|---|---|
+| Half-Life 2 (base game) | Primary tested target |
+| Half-Life 2: Episode One / Episode Two / Lost Coast | Profiles are recognized, but less tested than the base game |
+| Older retail/GCF and pre-Anniversary layouts | May load partially; not supported |
+| Other Source games and third-party Source builds | Not supported |
+
+No game files are included. Use a legally owned, locally installed copy of the
+supported game.
+
 ## Screenshots
 
 These screenshots were captured in XSource using the user's own Half-Life 2
